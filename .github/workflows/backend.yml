@@ -1,0 +1,40 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: eo_sentinel
+          POSTGRES_PASSWORD: eo_sentinel
+          POSTGRES_DB: eo_sentinel_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U eo_sentinel"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon build
+        env:
+          TEST_DB_URL: jdbc:postgresql://localhost:5432/eo_sentinel_test
+          TEST_DB_USERNAME: eo_sentinel
+          TEST_DB_PASSWORD: eo_sentinel

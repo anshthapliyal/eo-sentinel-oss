@@ -1,0 +1,14 @@
+# Copy to runner.yml (git-ignored) and adjust. Every value here overrides src/main/resources/application.yml.
+runner:
+  backend:
+    base-url: http://localhost:8080          # the EO Sentinel backend (or https://<your-service>.onrender.com)
+  grafana:
+    base-url: http://localhost:3000          # Grafana that proxies your Loki data source
+    datasource-uid: loki                     # Grafana > Connections > Data sources > Loki: the uid in the URL
+  source:
+    app-package: com.example.shop            # root Java package of the monitored application
+    repositories:
+      backend:
+        path: C:/path/to/backend             # an existing clone of the monitored application; read-only
+        branch: main                         # the branch the environment is deployed from
+    info-url: ""                             # optional /actuator/info URL that reports the deployed commit

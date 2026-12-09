@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/environments"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "code": "UAT",
+        "displayName": "UAT",
+        "enabled": true,
+        "maxWindowHours": 168,
+        "lastCollectedUntil": "2026-12-09T06:30:31.603Z"
+      }
+    ]
+  }
+}

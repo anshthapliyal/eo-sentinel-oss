@@ -1,0 +1,79 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/jobs/{id}"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "job": {
+        "id": "10742763-1605-474b-b633-bdefa7775e2c",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-07T05:35:31.303Z",
+        "windowEnd": "2026-12-08T05:35:31.303Z",
+        "status": "COMPLETED",
+        "attempt": 1,
+        "maxAttempts": 3,
+        "runnerId": "a0c27966-8936-4455-a8d0-ae96be1d18a8",
+        "runnerName": "demo-seed-runner-mxfr7r0w",
+        "deployedShas": {
+          "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b"
+        },
+        "deployedShaSource": "BRANCH_HEAD",
+        "linesRead": 11873,
+        "groupsFound": 6,
+        "stitchingFailures": 0,
+        "redactionCounts": {
+          "IP": 2,
+          "EMAIL": 3,
+          "PHONE": 2,
+          "USER_SESSION_ID": 297
+        },
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-09T06:35:31.309317Z",
+        "startedAt": "2026-12-09T06:35:31.317574Z",
+        "completedAt": "2026-12-09T06:35:31.359558Z"
+      },
+      "events": [
+        {
+          "id": 7,
+          "stage": "CREATED",
+          "message": "Investigation requested by admin@example.com",
+          "at": "2026-12-09T06:35:31.309317Z"
+        },
+        {
+          "id": 8,
+          "stage": "CLAIMED",
+          "message": "Claimed by runner demo-seed-runner-mxfr7r0w (attempt 1)",
+          "at": "2026-12-09T06:35:31.317574Z"
+        },
+        {
+          "id": 9,
+          "stage": "COLLECTING",
+          "message": "Reading 11873 lines from Loki (demo data)",
+          "at": "2026-12-09T06:35:31.324435Z"
+        },
+        {
+          "id": 10,
+          "stage": "READY_FOR_REVIEW",
+          "message": "Collected 11873 lines into 6 groups; 5 need review",
+          "at": "2026-12-09T06:35:31.333381Z"
+        },
+        {
+          "id": 11,
+          "stage": "ANALYSING",
+          "message": "Analysis started by runner demo-seed-runner-mxfr7r0w",
+          "at": "2026-12-09T06:35:31.350754Z"
+        },
+        {
+          "id": 12,
+          "stage": "COMPLETED",
+          "message": "Analysis stored: 5 findings",
+          "at": "2026-12-09T06:35:31.359558Z"
+        }
+      ]
+    }
+  }
+}

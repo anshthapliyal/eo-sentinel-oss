@@ -1,0 +1,151 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/jobs?limit=10"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "d1d4fb8a-dbde-4a16-8d31-56097e33009b",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-09T00:30:31.603Z",
+        "windowEnd": "2026-12-09T06:30:31.603Z",
+        "status": "READY_FOR_REVIEW",
+        "attempt": 1,
+        "maxAttempts": 3,
+        "runnerId": null,
+        "runnerName": null,
+        "deployedShas": {},
+        "deployedShaSource": "UNAVAILABLE",
+        "linesRead": 106,
+        "groupsFound": 7,
+        "stitchingFailures": 0,
+        "redactionCounts": {
+          "IP": 2,
+          "EMAIL": 2,
+          "PHONE": 2
+        },
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-09T06:35:31.608146Z",
+        "startedAt": "2026-12-09T06:35:38.630900Z",
+        "completedAt": null
+      },
+      {
+        "id": "5942d372-4b9e-4119-926e-4628296c24c3",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-09T02:35:31.409Z",
+        "windowEnd": "2026-12-09T04:35:31.409Z",
+        "status": "FAILED",
+        "attempt": 3,
+        "maxAttempts": 3,
+        "runnerId": null,
+        "runnerName": null,
+        "deployedShas": {},
+        "deployedShaSource": null,
+        "linesRead": null,
+        "groupsFound": null,
+        "stitchingFailures": null,
+        "redactionCounts": {},
+        "errorCode": "LOKI_UNREACHABLE",
+        "errorMessage": "Cannot reach Grafana (is the VPN up?): HTTP connect timed out",
+        "createdAt": "2026-12-09T06:35:31.413468Z",
+        "startedAt": "2026-12-09T06:35:31.421306Z",
+        "completedAt": "2026-12-09T06:35:31.458979Z"
+      },
+      {
+        "id": "b7e186c0-7089-448c-9d3b-6d130f5adf97",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-08T23:35:31.372Z",
+        "windowEnd": "2026-12-09T05:35:31.372Z",
+        "status": "READY_FOR_REVIEW",
+        "attempt": 1,
+        "maxAttempts": 3,
+        "runnerId": null,
+        "runnerName": null,
+        "deployedShas": {
+          "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b"
+        },
+        "deployedShaSource": "BRANCH_HEAD",
+        "linesRead": 2210,
+        "groupsFound": 3,
+        "stitchingFailures": 0,
+        "redactionCounts": {
+          "IP": 2,
+          "EMAIL": 3,
+          "PHONE": 2,
+          "USER_SESSION_ID": 55
+        },
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-09T06:35:31.376602Z",
+        "startedAt": "2026-12-09T06:35:31.383494Z",
+        "completedAt": null
+      },
+      {
+        "id": "10742763-1605-474b-b633-bdefa7775e2c",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-07T05:35:31.303Z",
+        "windowEnd": "2026-12-08T05:35:31.303Z",
+        "status": "COMPLETED",
+        "attempt": 1,
+        "maxAttempts": 3,
+        "runnerId": "a0c27966-8936-4455-a8d0-ae96be1d18a8",
+        "runnerName": "demo-seed-runner-mxfr7r0w",
+        "deployedShas": {
+          "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b"
+        },
+        "deployedShaSource": "BRANCH_HEAD",
+        "linesRead": 11873,
+        "groupsFound": 6,
+        "stitchingFailures": 0,
+        "redactionCounts": {
+          "IP": 2,
+          "EMAIL": 3,
+          "PHONE": 2,
+          "USER_SESSION_ID": 297
+        },
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-09T06:35:31.309317Z",
+        "startedAt": "2026-12-09T06:35:31.317574Z",
+        "completedAt": "2026-12-09T06:35:31.359558Z"
+      },
+      {
+        "id": "ce1d4ccc-a6f0-4562-8d2e-01bd53ea25a4",
+        "environment": "UAT",
+        "type": "MANUAL",
+        "windowStart": "2026-12-06T05:35:31.146Z",
+        "windowEnd": "2026-12-07T05:35:31.146Z",
+        "status": "COMPLETED",
+        "attempt": 1,
+        "maxAttempts": 3,
+        "runnerId": "a0c27966-8936-4455-a8d0-ae96be1d18a8",
+        "runnerName": "demo-seed-runner-mxfr7r0w",
+        "deployedShas": {
+          "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b"
+        },
+        "deployedShaSource": "BRANCH_HEAD",
+        "linesRead": 9412,
+        "groupsFound": 4,
+        "stitchingFailures": 0,
+        "redactionCounts": {
+          "IP": 2,
+          "EMAIL": 3,
+          "PHONE": 2,
+          "USER_SESSION_ID": 235
+        },
+        "errorCode": null,
+        "errorMessage": null,
+        "createdAt": "2026-12-09T06:35:31.162685Z",
+        "startedAt": "2026-12-09T06:35:31.180282Z",
+        "completedAt": "2026-12-09T06:35:31.286886Z"
+      }
+    ]
+  }
+}

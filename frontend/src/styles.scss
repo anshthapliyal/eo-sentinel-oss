@@ -1,0 +1,273 @@
+@use '@angular/material' as mat;
+
+/*
+ * Palette: a neutral indigo / teal / rose brand set, a navy text colour and a grey scale. Every colour is a
+ * light-dark() pair, so the theme follows `color-scheme`: the system setting by default, or the choice saved by
+ * the theme toggle (html.theme-light / html.theme-dark). Token names (--brand-violet, ...) are kept stable for
+ * the components that use them; change the values here to re-brand.
+ */
+html {
+  color-scheme: light dark;
+
+  // Brand (fixed in both themes)
+  --brand-violet: #4f46e5;
+  --brand-turquoise: #0d9488;
+  --brand-red: #e11d48;
+  --brand-purple: #6366f1;
+  --gradient-primary: linear-gradient(135deg, #4f46e5, #0d9488);
+  --gradient-accent: linear-gradient(135deg, #4f46e5, #e11d48);
+
+  // Surfaces and text
+  --bg: light-dark(#f5f5f5, #0f0f1c);
+  --card: light-dark(#ffffff, #1a1a2e);
+  --fg: light-dark(#1a1a2e, #ecebf3);
+  --muted-fg: light-dark(#736a85, #a69eba);
+  --border: light-dark(#ebe9ef, #2d2b46);
+  --hover: light-dark(#f7f6f9, #222138);
+  --accent-text: light-dark(#4f46e5, #a5b4fc);
+  --violet-tint: light-dark(#eef2ff, #1e1b4b);
+  --shadow-card: light-dark(0 1px 3px rgb(26 26 46 / 0.06), 0 1px 3px rgb(0 0 0 / 0.4));
+  --radius: 0.875rem;
+
+  // Status colours (text, background, border)
+  --good: light-dark(#15803d, #4ade80);
+  --good-bg: light-dark(#dcfce7, #10301f);
+  --good-border: light-dark(#bbf7d0, #1d5c38);
+  --warn: light-dark(#b45309, #fbbf24);
+  --warn-bg: light-dark(#fef3c7, #33270b);
+  --warn-border: light-dark(#fde68a, #6b4f12);
+  --bad: light-dark(#d6003a, #ff6b8b);
+  --bad-bg: light-dark(#fff1f2, #3a1220);
+  --bad-border: light-dark(#fecdd3, #7a2238);
+  --info: light-dark(#1d4ed8, #93c5fd);
+  --info-bg: light-dark(#dbeafe, #142445);
+  --info-border: light-dark(#bfdbfe, #24427a);
+
+  @include mat.theme((
+    color: (primary: mat.$blue-palette, tertiary: mat.$cyan-palette),
+    typography: (plain-family: 'Inter', brand-family: 'Inter'),
+    density: 0,
+  ));
+
+  // Map Material's system colours onto the palette, so every component follows it in both themes.
+  @include mat.theme-overrides((
+    primary: light-dark(#4f46e5, #a5b4fc),
+    on-primary: #ffffff,
+    primary-container: var(--violet-tint),
+    on-primary-container: light-dark(#312e81, #e0e7ff),
+    secondary-container: var(--violet-tint),
+    on-secondary-container: light-dark(#312e81, #e0e7ff),
+    error: var(--bad),
+    on-error: #ffffff,
+    background: var(--bg),
+    on-background: var(--fg),
+    surface: var(--card),
+    on-surface: var(--fg),
+    on-surface-variant: var(--muted-fg),
+    surface-container-lowest: var(--card),
+    surface-container-low: light-dark(#fafafb, #1e1d33),
+    surface-container: light-dark(#f5f5f5, #222138),
+    surface-container-high: light-dark(#f0eef3, #28273f),
+    surface-container-highest: light-dark(#ebe9ef, #2f2d48),
+    outline: light-dark(#b8b1c5, #5b5777),
+    outline-variant: var(--border),
+  ));
+
+  @include mat.card-overrides((
+    elevated-container-color: var(--card),
+    elevated-container-elevation: none,
+    elevated-container-shape: var(--radius),
+  ));
+
+  // Filled buttons stay brand violet with white text in both themes.
+  @include mat.button-overrides((
+    filled-container-color: var(--brand-violet),
+    filled-label-text-color: #ffffff,
+  ));
+}
+
+html.theme-light { color-scheme: light; }
+html.theme-dark { color-scheme: dark; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Cards: white (navy in dark) with a hairline border. */
+/* `html` raises specificity above Material's own card styles, which load after this file. */
+html .mat-mdc-card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+html .mat-mdc-card-subtitle {
+  color: var(--muted-fg);
+  font-weight: 400;
+}
+
+/* Highlighted cards: a coloured border says the state (the text still says it too). */
+html .mat-mdc-card.card-good, .panel.card-good { border-color: var(--good); }
+html .mat-mdc-card.card-warn, .panel.card-warn { border-color: var(--warn); }
+html .mat-mdc-card.card-bad, .panel.card-bad { border-color: var(--brand-red); }
+.panel.panel-accent { border-color: var(--brand-violet); }
+
+/* A plain card for page sections. */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* Page titles use the brand gradient. */
+.page-title, main h1 {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--brand-violet);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The sign-in button and other primary calls to action on the auth pages. */
+.btn-gradient.mat-mdc-unelevated-button:not(:disabled) {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+/* Sign-in, password and reset pages: one centred card on the page background. */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.auth-theme {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+html .mat-mdc-card.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 8px 8px;
+  box-shadow: light-dark(0 8px 30px rgb(26 26 46 / 0.08), 0 8px 30px rgb(0 0 0 / 0.5));
+}
+.auth-card form .mat-mdc-unelevated-button { height: 44px; }
+.auth-card .mat-mdc-card-subtitle {
+  color: var(--muted-fg);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.brand-wordmark {
+  display: inline-block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* Status and severity chips: colour is never the only signal, the text always says the value. */
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.chip-neutral { background: var(--hover); color: var(--muted-fg); border-color: var(--border); }
+.chip-info    { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.chip-good    { background: var(--good-bg); color: var(--good); border-color: var(--good-border); }
+.chip-warn    { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.chip-bad     { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+
+.muted { color: var(--muted-fg); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+pre.code {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  background: light-dark(#f5f5f5, #13131f);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Tables sit in a card of their own. */
+table.data {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+table.data th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  color: var(--muted-fg);
+  border-bottom: 1px solid var(--border);
+}
+table.data td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  // Incident titles carry long unbroken keys (cache names, ids); let them wrap instead of widening the page.
+  overflow-wrap: anywhere;
+}
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover td { background: var(--hover); }
+@media (max-width: 640px) {
+  table.data { display: block; overflow-x: auto; }
+}
+
+.mat-mdc-paginator {
+  background: transparent;
+}

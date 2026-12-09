@@ -1,0 +1,29 @@
+# Render Blueprint for EO Sentinel (backend + Angular app in one Docker web service).
+# Secrets are never stored here: `sync: false` makes Render ask for the value when the
+# Blueprint is first applied. Values come from the Neon branch (see .env.example).
+services:
+  - type: web
+    name: eo-sentinel
+    runtime: docker
+    dockerfilePath: ./deployment/Dockerfile
+    dockerContext: .
+    region: ohio            # same region as the Neon project (aws-us-east-2)
+    plan: free              # move to starter if cold starts get in the way
+    branch: main
+    autoDeployTrigger: checksPass   # deploy only after GitHub Actions passes
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL         # jdbc:postgresql://<neon-direct-host>/neondb?sslmode=require
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET        # signs dashboard sessions; Render generates a random value
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_EMAIL     # first administrator, created only while there are no users
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD  # at least 12 characters; must be changed at first sign-in
+        sync: false
+      - key: PUBLIC_URL        # where people open the dashboard, e.g. https://<your-service>.onrender.com; reset links start with it
+        sync: false

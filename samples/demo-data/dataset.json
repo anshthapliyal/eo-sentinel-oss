@@ -1,0 +1,191 @@
+{
+  "_comment": "Synthetic demo data for EO Sentinel, loaded by seed.mjs through the public API. Every name, address, id and message is made up; excerpts are already masked the way the runner masks them (<EMAIL>, <IP>, <PHONE>, userId=<ID>).",
+  "environment": "UAT",
+  "runnerName": "demo-seed-runner",
+  "deployedShas": { "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b" },
+  "jobs": [
+    { "label": "three days ago", "endHoursAgo": 49, "hours": 24, "linesRead": 9412, "groups": ["null-order", "price-missing", "cart-cache", "expired-jwt"], "then": "analyse" },
+    { "label": "yesterday", "endHoursAgo": 25, "hours": 24, "linesRead": 11873, "groups": ["null-order", "payment-timeout", "duplicate-email", "price-missing", "cart-cache", "expired-jwt"], "then": "analyse" },
+    { "label": "this morning", "endHoursAgo": 1, "hours": 6, "linesRead": 2210, "groups": ["payment-timeout", "sms-rejected", "price-missing"], "then": "leave-ready" },
+    { "label": "failed collection", "endHoursAgo": 2, "hours": 2, "then": "fail", "fail": { "code": "LOKI_UNREACHABLE", "message": "Cannot reach Grafana (is the VPN up?): HTTP connect timed out" } }
+  ],
+  "groups": {
+    "null-order": {
+      "level": "ERROR",
+      "exceptionType": "java.lang.NullPointerException",
+      "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+      "normalisedMessage": "Cannot invoke <STR> because <STR> is null",
+      "message": "Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null",
+      "appFrame": "OrderService.placeOrder",
+      "endpoint": "OrderController.placeOrder",
+      "count": 8,
+      "occurrences": [{
+        "traceId": "6a1f0c2e9b7d4a10",
+        "evidenceId": "L1",
+        "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [6a1f0c2e9b7d4a10 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+        "stack": ["OrderService.placeOrder(OrderService.java:88)", "OrderController.placeOrder(OrderController.java:31)"],
+        "callPath": ["OrderController.placeOrder", "OrderService.placeOrder"]
+      }]
+    },
+    "payment-timeout": {
+      "level": "ERROR",
+      "exceptionType": "org.springframework.web.client.ResourceAccessException",
+      "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+      "normalisedMessage": "I/O error on POST request for <STR>: Read timed out",
+      "message": "I/O error on POST request for \"https://payments.example.net/v1/charges\": Read timed out",
+      "appFrame": "PaymentClient.charge",
+      "endpoint": "CheckoutController.pay",
+      "count": 5,
+      "occurrences": [{
+        "traceId": "0b9e44d2c1a87f35",
+        "evidenceId": "L1",
+        "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [0b9e44d2c1a87f35 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\norg.springframework.web.client.ResourceAccessException: I/O error on POST request for \"https://payments.example.net/v1/charges\": Read timed out\n\tat com.example.shop.payment.PaymentClient.charge(PaymentClient.java:54)\n\tat com.example.shop.checkout.CheckoutService.pay(CheckoutService.java:72)\nCaused by: java.net.SocketTimeoutException: Read timed out",
+        "stack": ["PaymentClient.charge(PaymentClient.java:54)", "CheckoutService.pay(CheckoutService.java:72)", "CheckoutController.pay(CheckoutController.java:40)"],
+        "callPath": ["CheckoutController.pay", "CheckoutService.pay"]
+      }]
+    },
+    "duplicate-email": {
+      "level": "ERROR",
+      "exceptionType": "org.springframework.dao.DataIntegrityViolationException",
+      "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+      "normalisedMessage": "could not execute statement [ERROR: duplicate key value violates unique constraint <STR> Detail: Key (email)=(<EMAIL>) already exists.]",
+      "message": "duplicate key value violates unique constraint \"ux_customers_email\" Detail: Key (email)=(<EMAIL>) already exists.",
+      "appFrame": "CustomerService.register",
+      "endpoint": "CustomerController.register",
+      "count": 3,
+      "occurrences": [{
+        "traceId": "c3d2e1f0a9b8c7d6",
+        "evidenceId": "L2",
+        "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [c3d2e1f0a9b8c7d6 userId=<ID> sessionId=no-session] [handleRunTimeException] Exception Occurred\norg.springframework.dao.DataIntegrityViolationException: could not execute statement [ERROR: duplicate key value violates unique constraint \"ux_customers_email\" Detail: Key (email)=(<EMAIL>) already exists.]\n\tat com.example.shop.customer.CustomerService.register(CustomerService.java:47)",
+        "stack": ["CustomerService.register(CustomerService.java:47)", "CustomerController.register(CustomerController.java:28)"],
+        "callPath": ["CustomerController.register", "CustomerService.register"]
+      }]
+    },
+    "sms-rejected": {
+      "level": "ERROR",
+      "logger": "com.example.shop.notify.SmsSender",
+      "normalisedMessage": "SMS to <PHONE> rejected by provider (client <IP>): HTTP <N> Too Many Requests",
+      "message": "SMS to <PHONE> rejected by provider (client <IP>): HTTP 429 Too Many Requests",
+      "count": 2,
+      "occurrences": [{
+        "traceId": "9f8e7d6c5b4a3921",
+        "evidenceId": "L3",
+        "excerpt": "ERROR com.example.shop.notify.SmsSender - [9f8e7d6c5b4a3921 userId=<ID> sessionId=no-session] SMS to <PHONE> rejected by provider (client <IP>): HTTP 429 Too Many Requests",
+        "stack": [],
+        "callPath": []
+      }]
+    },
+    "price-missing": {
+      "level": "WARN",
+      "logger": "com.example.shop.catalog.PriceSyncJob",
+      "normalisedMessage": "Product <N> has no price",
+      "message": "Product 4711 has no price",
+      "count": 24,
+      "occurrences": []
+    },
+    "cart-cache": {
+      "level": "WARN",
+      "logger": "com.example.shop.cart.CartCache",
+      "normalisedMessage": "Cache key not found: cart:<N>",
+      "message": "Cache key not found: cart:3141",
+      "count": 22,
+      "occurrences": []
+    },
+    "expired-jwt": {
+      "level": "ERROR",
+      "exceptionType": "io.jsonwebtoken.ExpiredJwtException",
+      "logger": "com.example.shop.security.JwtFilter",
+      "normalisedMessage": "JWT expired at <N>-<N>-<N>T<N>:<N>:<N>Z",
+      "message": "JWT expired at 2026-01-01T00:00:00Z",
+      "appFrame": "JwtFilter.doFilterInternal",
+      "count": 12,
+      "occurrences": []
+    }
+  },
+  "findings": {
+    "null-order": {
+      "severity": "HIGH",
+      "category": "BACKEND",
+      "incidentTitle": "NullPointerException in OrderService.placeOrder",
+      "summary": "Placing an order fails with a NullPointerException when the cart references an order id that no longer exists.",
+      "rootCause": {
+        "description": "OrderService.placeOrder loads the order with findById(...).orElse(null) and calls getId() on the result without a null check (S1, line 88). A cart that points at a deleted or expired order reaches this path and fails.",
+        "confidence": "HIGH",
+        "confidenceRationale": "The stack trace in L1 points at the exact line, and the source at that commit has no null check.",
+        "evidence": [
+          { "id": "L1", "note": "NPE at OrderService.java:88 under POST /orders" },
+          { "id": "S1", "line": 88, "note": "order.getId() without a null check" }
+        ]
+      },
+      "recommendations": [
+        { "description": "Replace orElse(null) with orElseThrow and return 404 ORDER_NOT_FOUND from the controller.", "priority": "HIGH", "rationale": "Turns a 500 into a clear client error." },
+        { "description": "Clear the cart's order reference when an order expires.", "priority": "MEDIUM" }
+      ],
+      "testCases": ["placeOrder with an order id that does not exist returns 404", "placeOrder after the order expired returns 404"],
+      "requiresHumanReview": true
+    },
+    "payment-timeout": {
+      "severity": "CRITICAL",
+      "category": "EXTERNAL",
+      "incidentTitle": "Payment gateway read timeouts during checkout",
+      "summary": "Checkout payments intermittently fail because the payment provider does not answer within the client's read timeout.",
+      "rootCause": {
+        "description": "PaymentClient.charge uses a RestTemplate with a 2-second read timeout and no retry (S2). The failures cluster in short bursts (L1), which suggests slow responses on the provider side rather than a code defect.",
+        "confidence": "MEDIUM",
+        "confidenceRationale": "The timeout value is in the source, but provider-side latency cannot be confirmed from these logs alone.",
+        "evidence": [
+          { "id": "L1", "note": "SocketTimeoutException: Read timed out" },
+          { "id": "S2", "line": 54, "note": "2 s read timeout, no retry" }
+        ]
+      },
+      "recommendations": [
+        { "description": "Raise the read timeout to the provider's documented SLA and add one idempotent retry using the provider's idempotency key.", "priority": "HIGH" },
+        { "description": "Add a metric and an alert on payment timeouts.", "priority": "MEDIUM" }
+      ],
+      "testCases": ["charge retries once when the first attempt times out", "charge does not double-charge when the retry succeeds"],
+      "requiresHumanReview": true
+    },
+    "duplicate-email": {
+      "severity": "MEDIUM",
+      "category": "BACKEND",
+      "incidentTitle": "Duplicate e-mail on registration returns 500",
+      "summary": "Registering with an e-mail that already exists fails with a database constraint error instead of a validation message.",
+      "rootCause": {
+        "description": "CustomerService.register inserts without checking for an existing customer (S3), so the unique index ux_customers_email rejects the row and the generic handler returns 500 (L2).",
+        "confidence": "HIGH",
+        "evidence": [ { "id": "L2" }, { "id": "S3", "line": 47 } ]
+      },
+      "recommendations": [
+        { "description": "Check for an existing customer first and return 409 EMAIL_ALREADY_REGISTERED; keep the unique index as the final guard.", "priority": "MEDIUM" }
+      ],
+      "testCases": ["register twice with the same e-mail returns 409 the second time"],
+      "requiresHumanReview": true
+    },
+    "price-missing": {
+      "severity": "LOW",
+      "category": "DATA",
+      "summary": "The hourly price sync warns about products that have no price.",
+      "rootCause": {
+        "description": "The warnings name catalogue entries without a price; the logs do not show whether those products are meant to be on sale.",
+        "confidence": "INSUFFICIENT_EVIDENCE",
+        "confidenceRationale": "Needs the catalogue data, which is not part of the evidence."
+      },
+      "requiresHumanReview": true
+    },
+    "cart-cache": {
+      "severity": "LOW",
+      "category": "INFRASTRUCTURE",
+      "summary": "Cart cache misses are logged as warnings although the cart is rebuilt from the database.",
+      "rootCause": {
+        "description": "CartCache logs a WARN on every miss; a miss is expected after expiry and the code falls back to the database.",
+        "confidence": "MEDIUM"
+      },
+      "recommendations": [ { "description": "Log cache misses at DEBUG.", "priority": "LOW" } ],
+      "requiresHumanReview": true
+    }
+  },
+  "statusChanges": [
+    { "group": "payment-timeout", "status": "ACKNOWLEDGED", "reason": "Raised with the payment provider (demo data)." },
+    { "group": "cart-cache", "status": "RESOLVED", "reason": "Log level lowered to DEBUG (demo data)." }
+  ]
+}

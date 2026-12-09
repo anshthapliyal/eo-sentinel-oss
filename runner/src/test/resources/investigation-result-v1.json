@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eo-sentinel/schemas/investigation-result-v1.json",
+  "title": "EO Sentinel investigation result, schema version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "jobId", "findings"],
+  "properties": {
+    "schemaVersion": {"const": "1"},
+    "jobId": {"type": "string", "minLength": 1, "maxLength": 64},
+    "notes": {"type": "string", "maxLength": 4000},
+    "findings": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fingerprint", "severity", "category", "summary", "rootCause", "requiresHumanReview"],
+        "properties": {
+          "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "incidentTitle": {"type": "string", "maxLength": 500},
+          "severity": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]},
+          "category": {"enum": ["BACKEND", "FRONTEND", "INFRASTRUCTURE", "DATA", "EXTERNAL", "UNKNOWN"]},
+          "summary": {"type": "string", "minLength": 1, "maxLength": 4000},
+          "rootCause": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["description", "confidence"],
+            "properties": {
+              "description": {"type": "string", "minLength": 1, "maxLength": 4000},
+              "confidence": {"enum": ["HIGH", "MEDIUM", "LOW", "INSUFFICIENT_EVIDENCE"]},
+              "confidenceRationale": {"type": "string", "maxLength": 2000},
+              "evidence": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id"],
+                  "properties": {
+                    "id": {"type": "string", "pattern": "^[LS][0-9]{1,4}$"},
+                    "line": {"type": "integer", "minimum": 1},
+                    "note": {"type": "string", "maxLength": 500}
+                  }
+                }
+              }
+            }
+          },
+          "recommendations": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["description", "priority"],
+              "properties": {
+                "description": {"type": "string", "minLength": 1, "maxLength": 2000},
+                "priority": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+                "rationale": {"type": "string", "maxLength": 2000}
+              }
+            }
+          },
+          "testCases": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {"type": "string", "maxLength": 1000}
+          },
+          "requiresHumanReview": {"const": true}
+        }
+      }
+    }
+  }
+}

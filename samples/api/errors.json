@@ -1,0 +1,117 @@
+{
+  "badCredentials": {
+    "status": 401,
+    "body": {
+      "detail": "Invalid email or password",
+      "instance": "/api/auth/login",
+      "status": 401,
+      "title": "Unauthorized",
+      "type": "urn:eo-sentinel:BAD_CREDENTIALS",
+      "code": "BAD_CREDENTIALS"
+    }
+  },
+  "unauthenticated": {
+    "status": 401,
+    "body": null
+  },
+  "validation": {
+    "status": 400,
+    "body": {
+      "detail": "Validation failed",
+      "instance": "/api/jobs",
+      "status": 400,
+      "title": "Bad Request",
+      "code": "VALIDATION_FAILED",
+      "errors": [
+        "environment: must not be blank",
+        "windowStart: must not be null",
+        "windowEnd: must not be null"
+      ]
+    }
+  },
+  "windowTooLarge": {
+    "status": 400,
+    "body": {
+      "detail": "The window cannot exceed 168 hours",
+      "instance": "/api/jobs",
+      "status": 400,
+      "title": "Bad Request",
+      "type": "urn:eo-sentinel:WINDOW_TOO_LARGE",
+      "code": "WINDOW_TOO_LARGE"
+    }
+  },
+  "windowInFuture": {
+    "status": 400,
+    "body": {
+      "detail": "The window cannot end in the future",
+      "instance": "/api/jobs",
+      "status": 400,
+      "title": "Bad Request",
+      "type": "urn:eo-sentinel:BAD_WINDOW",
+      "code": "BAD_WINDOW"
+    }
+  },
+  "unknownEnvironment": {
+    "status": 404,
+    "body": {
+      "detail": "Environment PROD not found",
+      "instance": "/api/jobs",
+      "status": 404,
+      "title": "Not Found",
+      "type": "urn:eo-sentinel:NOT_FOUND",
+      "code": "NOT_FOUND"
+    }
+  },
+  "cancelCompletedJob": {
+    "status": 409,
+    "body": {
+      "detail": "Only pending or ready-for-review jobs can be cancelled",
+      "instance": "/api/jobs/10742763-1605-474b-b633-bdefa7775e2c/cancel",
+      "status": 409,
+      "title": "Conflict",
+      "type": "urn:eo-sentinel:INVALID_STATE",
+      "code": "INVALID_STATE"
+    }
+  },
+  "ignoreWithoutReason": {
+    "status": 400,
+    "body": {
+      "detail": "A reason is required to ignore an incident",
+      "instance": "/api/incidents/f4c6410e-f3e3-4fcf-902d-103b60a7db74/status",
+      "status": 400,
+      "title": "Bad Request",
+      "type": "urn:eo-sentinel:REASON_REQUIRED",
+      "code": "REASON_REQUIRED"
+    }
+  },
+  "missingIdempotencyKey": {
+    "status": 400,
+    "body": {
+      "detail": "An Idempotency-Key header (1 to 100 characters) is required",
+      "instance": "/api/runner/jobs/d1d4fb8a-dbde-4a16-8d31-56097e33009b/complete",
+      "status": 400,
+      "title": "Bad Request",
+      "type": "urn:eo-sentinel:IDEMPOTENCY_KEY_REQUIRED",
+      "code": "IDEMPOTENCY_KEY_REQUIRED"
+    }
+  },
+  "invalidResult": {
+    "status": 422,
+    "body": {
+      "detail": "The investigation result failed validation",
+      "instance": "/api/runner/jobs/d1d4fb8a-dbde-4a16-8d31-56097e33009b/complete",
+      "status": 422,
+      "title": "Unprocessable Content",
+      "type": "urn:eo-sentinel:INVALID_RESULT",
+      "code": "INVALID_RESULT",
+      "errors": [
+        "findings[0]: fingerprint 0000000000000000000000000000000000000000000000000000000000000000 does not belong to this job",
+        "findings[0].severity must be one of [HIGH, LOW, MEDIUM, CRITICAL]"
+      ]
+    }
+  },
+  "badRunnerKey": {
+    "status": 401,
+    "body": null
+  }
+}

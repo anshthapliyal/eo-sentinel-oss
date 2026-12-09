@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*-secrets.properties
+
+# Build output
+backend/build/
+backend/.gradle/
+frontend/dist/
+frontend/node_modules/
+frontend/.angular/
+.neon
+node_modules/

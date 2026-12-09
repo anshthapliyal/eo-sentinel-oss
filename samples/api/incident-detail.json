@@ -1,0 +1,287 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/incidents/{id}"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "incident": {
+        "id": "f4c6410e-f3e3-4fcf-902d-103b60a7db74",
+        "environment": "UAT",
+        "fingerprint": "ba2038f2ef53eedd502fe0b116fcaeebe62b80d7f79597ebdf36733cc9377d8c",
+        "title": "NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null",
+        "level": "ERROR",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "category": "BACKEND",
+        "exceptionType": "java.lang.NullPointerException",
+        "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+        "appFrame": "OrderService.placeOrder",
+        "endpoint": "OrderController.placeOrder",
+        "firstSeen": "2026-12-06T07:59:31.146Z",
+        "lastSeen": "2026-12-09T06:11:00.003Z",
+        "occurrenceCount": 18,
+        "jobOccurrenceCount": null
+      },
+      "occurrences": [
+        {
+          "id": "1535f32e-9208-497e-8569-ea92a863ccb5",
+          "jobId": "d1d4fb8a-dbde-4a16-8d31-56097e33009b",
+          "occurredAt": "2026-12-09T06:11:00.003Z",
+          "traceId": "00000000079da616-null-order-on-checkout",
+          "excerpt": "2026-12-09T06:11:00.003Z ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderService$$SpringCGLIB$$0.placeOrder(<generated>)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)",
+          "stack": [
+            "com.example.shop.order.OrderService.placeOrder(OrderService.java:88)",
+            "com.example.shop.order.OrderService$$SpringCGLIB$$0.placeOrder(<generated>)",
+            "com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+            "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+            "org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)",
+            "org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)"
+          ],
+          "callPath": [
+            "OrderController.placeOrder",
+            "OrderService.placeOrder [failed]"
+          ],
+          "evidenceId": "L7"
+        },
+        {
+          "id": "e3cf4989-3867-46f4-aad0-fbbedb297574",
+          "jobId": "d1d4fb8a-dbde-4a16-8d31-56097e33009b",
+          "occurredAt": "2026-12-09T03:11:00.003Z",
+          "traceId": "00000000079da316-null-order-on-checkout",
+          "excerpt": "2026-12-09T03:11:00.003Z ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderService$$SpringCGLIB$$0.placeOrder(<generated>)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)",
+          "stack": [
+            "com.example.shop.order.OrderService.placeOrder(OrderService.java:88)",
+            "com.example.shop.order.OrderService$$SpringCGLIB$$0.placeOrder(<generated>)",
+            "com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+            "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+            "org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)",
+            "org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)"
+          ],
+          "callPath": [
+            "OrderController.placeOrder",
+            "OrderService.placeOrder [failed]"
+          ],
+          "evidenceId": "L6"
+        },
+        {
+          "id": "5c1baca6-d92d-4dc2-a01f-8e8aa48f79a1",
+          "jobId": "10742763-1605-474b-b633-bdefa7775e2c",
+          "occurredAt": "2026-12-08T04:23:31.303Z",
+          "traceId": "6a1f0c2e9b7d4a10",
+          "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [6a1f0c2e9b7d4a10 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+          "stack": [
+            "OrderService.placeOrder(OrderService.java:88)",
+            "OrderController.placeOrder(OrderController.java:31)"
+          ],
+          "callPath": [
+            "OrderController.placeOrder",
+            "OrderService.placeOrder"
+          ],
+          "evidenceId": "L1"
+        },
+        {
+          "id": "61c50af2-0284-4e9c-a395-285f1d20d61b",
+          "jobId": "ce1d4ccc-a6f0-4562-8d2e-01bd53ea25a4",
+          "occurredAt": "2026-12-07T04:23:31.146Z",
+          "traceId": "6a1f0c2e9b7d4a10",
+          "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [6a1f0c2e9b7d4a10 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+          "stack": [
+            "OrderService.placeOrder(OrderService.java:88)",
+            "OrderController.placeOrder(OrderController.java:31)"
+          ],
+          "callPath": [
+            "OrderController.placeOrder",
+            "OrderService.placeOrder"
+          ],
+          "evidenceId": "L1"
+        }
+      ],
+      "history": [
+        {
+          "id": 1,
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "reason": "First seen in job ce1d4ccc-a6f0-4562-8d2e-01bd53ea25a4",
+          "actor": "system",
+          "at": "2026-12-09T06:35:31.243204Z"
+        }
+      ],
+      "findings": [
+        {
+          "id": "8248a425-16fb-4798-8847-796c310870b8",
+          "jobId": "10742763-1605-474b-b633-bdefa7775e2c",
+          "summary": "Placing an order fails with a NullPointerException when the cart references an order id that no longer exists.",
+          "suggestedSeverity": "HIGH",
+          "category": "BACKEND",
+          "confidence": "HIGH",
+          "rootCause": {
+            "evidence": [
+              {
+                "id": "L1",
+                "note": "NPE at OrderService.java:88 under POST /orders"
+              },
+              {
+                "id": "S1",
+                "line": 88,
+                "note": "order.getId() without a null check"
+              }
+            ],
+            "confidence": "HIGH",
+            "description": "OrderService.placeOrder loads the order with findById(...).orElse(null) and calls getId() on the result without a null check (S1, line 88). A cart that points at a deleted or expired order reaches this path and fails.",
+            "confidenceRationale": "The stack trace in L1 points at the exact line, and the source at that commit has no null check."
+          },
+          "payload": {
+            "summary": "Placing an order fails with a NullPointerException when the cart references an order id that no longer exists.",
+            "category": "BACKEND",
+            "severity": "HIGH",
+            "rootCause": {
+              "evidence": [
+                {
+                  "id": "L1",
+                  "note": "NPE at OrderService.java:88 under POST /orders"
+                },
+                {
+                  "id": "S1",
+                  "line": 88,
+                  "note": "order.getId() without a null check"
+                }
+              ],
+              "confidence": "HIGH",
+              "description": "OrderService.placeOrder loads the order with findById(...).orElse(null) and calls getId() on the result without a null check (S1, line 88). A cart that points at a deleted or expired order reaches this path and fails.",
+              "confidenceRationale": "The stack trace in L1 points at the exact line, and the source at that commit has no null check."
+            },
+            "testCases": [
+              "placeOrder with an order id that does not exist returns 404",
+              "placeOrder after the order expired returns 404"
+            ],
+            "fingerprint": "ba2038f2ef53eedd502fe0b116fcaeebe62b80d7f79597ebdf36733cc9377d8c",
+            "incidentTitle": "NullPointerException in OrderService.placeOrder",
+            "recommendations": [
+              {
+                "priority": "HIGH",
+                "rationale": "Turns a 500 into a clear client error.",
+                "description": "Replace orElse(null) with orElseThrow and return 404 ORDER_NOT_FOUND from the controller."
+              },
+              {
+                "priority": "MEDIUM",
+                "description": "Clear the cart's order reference when an order expires."
+              }
+            ],
+            "requiresHumanReview": true
+          },
+          "createdAt": "2026-12-09T06:35:31.359558Z",
+          "fixes": [
+            {
+              "description": "Replace orElse(null) with orElseThrow and return 404 ORDER_NOT_FOUND from the controller.",
+              "priority": "HIGH",
+              "rationale": "Turns a 500 into a clear client error."
+            },
+            {
+              "description": "Clear the cart's order reference when an order expires.",
+              "priority": "MEDIUM",
+              "rationale": null
+            }
+          ]
+        },
+        {
+          "id": "690b94e8-644a-4743-8969-b24c3da28133",
+          "jobId": "ce1d4ccc-a6f0-4562-8d2e-01bd53ea25a4",
+          "summary": "Placing an order fails with a NullPointerException when the cart references an order id that no longer exists.",
+          "suggestedSeverity": "HIGH",
+          "category": "BACKEND",
+          "confidence": "HIGH",
+          "rootCause": {
+            "evidence": [
+              {
+                "id": "L1",
+                "note": "NPE at OrderService.java:88 under POST /orders"
+              },
+              {
+                "id": "S1",
+                "line": 88,
+                "note": "order.getId() without a null check"
+              }
+            ],
+            "confidence": "HIGH",
+            "description": "OrderService.placeOrder loads the order with findById(...).orElse(null) and calls getId() on the result without a null check (S1, line 88). A cart that points at a deleted or expired order reaches this path and fails.",
+            "confidenceRationale": "The stack trace in L1 points at the exact line, and the source at that commit has no null check."
+          },
+          "payload": {
+            "summary": "Placing an order fails with a NullPointerException when the cart references an order id that no longer exists.",
+            "category": "BACKEND",
+            "severity": "HIGH",
+            "rootCause": {
+              "evidence": [
+                {
+                  "id": "L1",
+                  "note": "NPE at OrderService.java:88 under POST /orders"
+                },
+                {
+                  "id": "S1",
+                  "line": 88,
+                  "note": "order.getId() without a null check"
+                }
+              ],
+              "confidence": "HIGH",
+              "description": "OrderService.placeOrder loads the order with findById(...).orElse(null) and calls getId() on the result without a null check (S1, line 88). A cart that points at a deleted or expired order reaches this path and fails.",
+              "confidenceRationale": "The stack trace in L1 points at the exact line, and the source at that commit has no null check."
+            },
+            "testCases": [
+              "placeOrder with an order id that does not exist returns 404",
+              "placeOrder after the order expired returns 404"
+            ],
+            "fingerprint": "ba2038f2ef53eedd502fe0b116fcaeebe62b80d7f79597ebdf36733cc9377d8c",
+            "incidentTitle": "NullPointerException in OrderService.placeOrder",
+            "recommendations": [
+              {
+                "priority": "HIGH",
+                "rationale": "Turns a 500 into a clear client error.",
+                "description": "Replace orElse(null) with orElseThrow and return 404 ORDER_NOT_FOUND from the controller."
+              },
+              {
+                "priority": "MEDIUM",
+                "description": "Clear the cart's order reference when an order expires."
+              }
+            ],
+            "requiresHumanReview": true
+          },
+          "createdAt": "2026-12-09T06:35:31.286886Z",
+          "fixes": [
+            {
+              "description": "Replace orElse(null) with orElseThrow and return 404 ORDER_NOT_FOUND from the controller.",
+              "priority": "HIGH",
+              "rationale": "Turns a 500 into a clear client error."
+            },
+            {
+              "description": "Clear the cart's order reference when an order expires.",
+              "priority": "MEDIUM",
+              "rationale": null
+            }
+          ]
+        }
+      ],
+      "jobs": [
+        {
+          "jobId": "d1d4fb8a-dbde-4a16-8d31-56097e33009b",
+          "occurrenceCount": 2,
+          "firstSeen": "2026-12-09T03:11:00.003Z",
+          "lastSeen": "2026-12-09T06:11:00.003Z"
+        },
+        {
+          "jobId": "10742763-1605-474b-b633-bdefa7775e2c",
+          "occurrenceCount": 8,
+          "firstSeen": "2026-12-07T07:59:31.303Z",
+          "lastSeen": "2026-12-08T04:23:31.303Z"
+        },
+        {
+          "jobId": "ce1d4ccc-a6f0-4562-8d2e-01bd53ea25a4",
+          "occurrenceCount": 8,
+          "firstSeen": "2026-12-06T07:59:31.146Z",
+          "lastSeen": "2026-12-07T04:23:31.146Z"
+        }
+      ]
+    }
+  }
+}

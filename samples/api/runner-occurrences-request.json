@@ -1,0 +1,158 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/runner/jobs/{id}/occurrences",
+    "headers": {
+      "Authorization": "Runner eor_<runner key>",
+      "Idempotency-Key": "<uuid, the same on retries>"
+    },
+    "body": {
+      "linesRead": 11873,
+      "stitchingFailures": 0,
+      "redactionCounts": {
+        "USER_SESSION_ID": 297,
+        "EMAIL": 3,
+        "IP": 2,
+        "PHONE": 2
+      },
+      "deployedShas": {
+        "backend": "4f2c9e1a7b3d5e6f8091a2b3c4d5e6f708192a3b"
+      },
+      "deployedShaSource": "BRANCH_HEAD",
+      "groups": [
+        {
+          "level": "ERROR",
+          "exceptionType": "java.lang.NullPointerException",
+          "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+          "normalisedMessage": "Cannot invoke <STR> because <STR> is null",
+          "message": "Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null",
+          "appFrame": "OrderService.placeOrder",
+          "endpoint": "OrderController.placeOrder",
+          "firstSeen": "2026-03-02T06:00:00.000Z",
+          "lastSeen": "2026-03-03T00:00:00.000Z",
+          "count": 8,
+          "occurrences": [
+            {
+              "traceId": "6a1f0c2e9b7d4a10",
+              "evidenceId": "L1",
+              "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [6a1f0c2e9b7d4a10 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\njava.lang.NullPointerException: Cannot invoke \"com.example.shop.order.Order.getId()\" because \"order\" is null\n\tat com.example.shop.order.OrderService.placeOrder(OrderService.java:88)\n\tat com.example.shop.order.OrderController.placeOrder(OrderController.java:31)",
+              "stack": [
+                "OrderService.placeOrder(OrderService.java:88)",
+                "OrderController.placeOrder(OrderController.java:31)"
+              ],
+              "callPath": [
+                "OrderController.placeOrder",
+                "OrderService.placeOrder"
+              ],
+              "at": "2026-03-03T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "level": "ERROR",
+          "exceptionType": "org.springframework.web.client.ResourceAccessException",
+          "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+          "normalisedMessage": "I/O error on POST request for <STR>: Read timed out",
+          "message": "I/O error on POST request for \"https://payments.example.net/v1/charges\": Read timed out",
+          "appFrame": "PaymentClient.charge",
+          "endpoint": "CheckoutController.pay",
+          "firstSeen": "2026-03-02T07:00:00.000Z",
+          "lastSeen": "2026-03-03T01:00:00.000Z",
+          "count": 5,
+          "occurrences": [
+            {
+              "traceId": "0b9e44d2c1a87f35",
+              "evidenceId": "L1",
+              "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [0b9e44d2c1a87f35 userId=<ID> sessionId=<ID>] [handleRunTimeException] Exception Occurred\norg.springframework.web.client.ResourceAccessException: I/O error on POST request for \"https://payments.example.net/v1/charges\": Read timed out\n\tat com.example.shop.payment.PaymentClient.charge(PaymentClient.java:54)\n\tat com.example.shop.checkout.CheckoutService.pay(CheckoutService.java:72)\nCaused by: java.net.SocketTimeoutException: Read timed out",
+              "stack": [
+                "PaymentClient.charge(PaymentClient.java:54)",
+                "CheckoutService.pay(CheckoutService.java:72)",
+                "CheckoutController.pay(CheckoutController.java:40)"
+              ],
+              "callPath": [
+                "CheckoutController.pay",
+                "CheckoutService.pay"
+              ],
+              "at": "2026-03-03T01:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "level": "ERROR",
+          "exceptionType": "org.springframework.dao.DataIntegrityViolationException",
+          "logger": "com.example.shop.common.advice.ApplicationExceptionHandler",
+          "normalisedMessage": "could not execute statement [ERROR: duplicate key value violates unique constraint <STR> Detail: Key (email)=(<EMAIL>) already exists.]",
+          "message": "duplicate key value violates unique constraint \"ux_customers_email\" Detail: Key (email)=(<EMAIL>) already exists.",
+          "appFrame": "CustomerService.register",
+          "endpoint": "CustomerController.register",
+          "firstSeen": "2026-03-02T08:00:00.000Z",
+          "lastSeen": "2026-03-03T02:00:00.000Z",
+          "count": 3,
+          "occurrences": [
+            {
+              "traceId": "c3d2e1f0a9b8c7d6",
+              "evidenceId": "L2",
+              "excerpt": "ERROR com.example.shop.common.advice.ApplicationExceptionHandler - [c3d2e1f0a9b8c7d6 userId=<ID> sessionId=no-session] [handleRunTimeException] Exception Occurred\norg.springframework.dao.DataIntegrityViolationException: could not execute statement [ERROR: duplicate key value violates unique constraint \"ux_customers_email\" Detail: Key (email)=(<EMAIL>) already exists.]\n\tat com.example.shop.customer.CustomerService.register(CustomerService.java:47)",
+              "stack": [
+                "CustomerService.register(CustomerService.java:47)",
+                "CustomerController.register(CustomerController.java:28)"
+              ],
+              "callPath": [
+                "CustomerController.register",
+                "CustomerService.register"
+              ],
+              "at": "2026-03-03T02:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "level": "WARN",
+          "logger": "com.example.shop.catalog.PriceSyncJob",
+          "normalisedMessage": "Product <N> has no price",
+          "message": "Product 4711 has no price",
+          "firstSeen": "2026-03-02T09:00:00.000Z",
+          "lastSeen": "2026-03-03T03:00:00.000Z",
+          "count": 24,
+          "occurrences": []
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "jobStatus": "READY_FOR_REVIEW",
+      "activeIncidents": 4,
+      "incidents": [
+        {
+          "incidentId": "<uuid>",
+          "fingerprint": "<64 hex characters>",
+          "status": "OPEN",
+          "severity": "HIGH",
+          "isNew": true
+        },
+        {
+          "incidentId": "<uuid>",
+          "fingerprint": "<64 hex characters>",
+          "status": "OPEN",
+          "severity": "HIGH",
+          "isNew": true
+        },
+        {
+          "incidentId": "<uuid>",
+          "fingerprint": "<64 hex characters>",
+          "status": "OPEN",
+          "severity": "HIGH",
+          "isNew": true
+        },
+        {
+          "incidentId": "<uuid>",
+          "fingerprint": "<64 hex characters>",
+          "status": "OPEN",
+          "severity": "LOW",
+          "isNew": true
+        }
+      ]
+    }
+  }
+}

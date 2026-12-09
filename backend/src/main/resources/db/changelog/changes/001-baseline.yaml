@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-system-settings
+      author: Ansh Thapliyal
+      comment: Baseline table for non-secret global settings (retention, thresholds).
+      changes:
+        - createTable:
+            tableName: system_settings
+            columns:
+              - column:
+                  name: setting_key
+                  type: varchar(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: setting_value
+                  type: varchar(1000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - insert:
+            tableName: system_settings
+            columns:
+              - column: { name: setting_key, value: retention.occurrence-days }
+              - column: { name: setting_value, value: "180" }
+        - insert:
+            tableName: system_settings
+            columns:
+              - column: { name: setting_key, value: retention.audit-days }
+              - column: { name: setting_value, value: "365" }

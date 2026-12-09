@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: eo-sentinel-runner
+  main:
+    web-application-type: none
+    banner-mode: off
+  config:
+    # Local settings and secrets live in the runner folder's config/ directory (both files are git-ignored).
+    # The runner home is the folder it is started from (the repository folder); EO_SENTINEL_HOME overrides it.
+    import:
+      - optional:file:${EO_SENTINEL_HOME:.}/config/runner.yml
+      - optional:file:${EO_SENTINEL_HOME:.}/config/runner-secrets.properties
+
+runner:
+  backend:
+    base-url: ${EO_SENTINEL_URL:http://localhost:8080}
+    # api-key: set in runner-secrets.properties (runner.backend.api-key=eor_...)
+    api-key: ""
+    timeout-seconds: 30
+  grafana:
+    base-url: http://localhost:3000
+    # token: set in runner-secrets.properties (runner.grafana.token=...), a Viewer service account
+    token: ""
+    datasource-uid: loki
+    timeout-seconds: 60
+    page-size: 5000
+    max-lines: 200000
+    max-bytes: 52428800
+    chunk-hours: 24
+  source:
+    app-package: com.example.shop
+    # UAT /actuator/info, when reachable, tells which commit is deployed. Empty = use the branch head.
+    info-url: ""
+    repositories:
+      backend:
+        path: ${EO_SENTINEL_HOME:.}/repositories/backend
+        branch: main
+    max-files: 40
+    max-total-bytes: 409600
+    max-file-bytes: 65536
+  paths:
+    home: ${EO_SENTINEL_HOME:.}
+    workspaces: ${EO_SENTINEL_HOME:.}/workspaces
+  claude:
+    executable: claude
+    timeout-minutes: 15
+    max-incidents: 15
+    extra-args: []
+  daemon:
+    poll-seconds: 30
+    idle-poll-seconds: 120
+    heartbeat-seconds: 45
+    # Analyse each job with Claude Code right after collecting it (no separate `analyze` step).
+    auto-analyse: true
+    analysis-retry-minutes: 30
+    analysis-max-attempts: 4
+  daily:
+    # The `daily` command retries itself (Task Scheduler does not restart a task that exits non-zero):
+    # up to `attempts` attempts, `retry-minutes` apart, stopping once today's job is finished.
+    attempts: 4
+    retry-minutes: 60
+    # Each attempt first wakes the backend (the free hosting tier sleeps when idle and needs a minute or
+    # more to start): poll /actuator/health every `wake-check-seconds` for up to `wake-minutes`.
+    wake-minutes: 5
+    wake-check-seconds: 10
+
+logging:
+  level:
+    root: WARN
+    com.eo.sentinel: INFO

@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: eo-sentinel
+  datasource:
+    # Neon: jdbc:postgresql://<host>/<db>?sslmode=require
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eo_sentinel}
+    username: ${DB_USERNAME:eo_sentinel}
+    password: ${DB_PASSWORD:}
+    hikari:
+      # Let idle connections close so Neon compute can scale to zero.
+      minimum-idle: 0
+      maximum-pool-size: 5
+      idle-timeout: 30000
+      max-lifetime: 240000
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  # Mail is off until SPRING_MAIL_HOST is set (with SPRING_MAIL_PORT, SPRING_MAIL_USERNAME,
+  # SPRING_MAIL_PASSWORD and MAIL_FROM). The timeouts keep a blocked or slow SMTP server from hanging a thread.
+  mail:
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 8000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+eo:
+  # Address people use to reach the dashboard; reset links in emails start with it.
+  public-url: ${PUBLIC_URL:http://localhost:8080}
+  mail:
+    from: ${MAIL_FROM:}
+  reset:
+    token-minutes: 30
+  jwt:
+    # At least 32 characters. Unset = random per process (sessions end on restart).
+    secret: ${JWT_SECRET:}
+  bootstrap:
+    # First administrator, created only when there are no users; must change the password at first login.
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never

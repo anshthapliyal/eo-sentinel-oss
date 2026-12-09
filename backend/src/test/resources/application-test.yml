@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    # Real Postgres, never H2. CI provides a service container with these defaults.
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/eo_sentinel_test}
+    username: ${TEST_DB_USERNAME:eo_sentinel}
+    password: ${TEST_DB_PASSWORD:eo_sentinel}
