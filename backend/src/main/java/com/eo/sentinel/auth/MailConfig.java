@@ -13,9 +13,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 
 /**
  * Chooses how reset links are delivered. With SPRING_MAIL_HOST and MAIL_FROM set, mail goes out over SMTP;
- * otherwise reset requests are accepted but nothing can be delivered, and a warning says why. Note that
- * Render's free plan blocks outbound ports 25, 465 and 587, so a relay on another port (often 2525) or a
- * paid plan is needed there.
+ * otherwise reset requests are accepted but nothing can be delivered, and a warning says why.
  */
 @Configuration
 public class MailConfig {

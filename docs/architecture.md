@@ -18,7 +18,7 @@ flowchart LR
         RUNNER -- "git fetch / show / ls-tree" --> GIT
         RUNNER -- "workspace with redacted\nevidence + source" --> CLAUDE
     end
-    subgraph host["Hosted (e.g. Render + Neon)"]
+    subgraph host["Hosted (Docker or Coditas Lab)"]
         API["Backend\nSpring Boot 4 (backend/)"]
         UI["Dashboard\nAngular 21 (frontend/)\nserved by the backend"]
         DB[("PostgreSQL\nLiquibase-managed")]
@@ -128,7 +128,7 @@ A person can also open the workspace in an interactive Claude Code session and s
 
 | Layer | Stack |
 |-------|-------|
-| Backend | Java 21, Spring Boot 4.1 (Web MVC, Security, OAuth2 resource server for JWT, JDBC with `JdbcClient`, Liquibase, Mail, Actuator), PostgreSQL 17+ |
+| Backend | Java 21, Spring Boot 4.1 (Web MVC, Security, OAuth2 resource server for JWT, JDBC with `JdbcClient`, Liquibase, Mail, Actuator), PostgreSQL 16+ |
 | Frontend | Angular 21 (standalone components, signals), Angular Material 3, Tailwind CSS 4, Vitest |
 | Runner | Java 21, Spring Boot 4.1 (no web server), picocli, Java `HttpClient`, Git CLI, Claude Code CLI |
-| Delivery | One Docker image (`deployment/Dockerfile`), Render Blueprint (`render.yaml`), GitHub Actions |
+| Delivery | One Docker image (`deployment/Dockerfile`), Coditas Lab (`lab.yml`), GitHub Actions |

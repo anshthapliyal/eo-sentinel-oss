@@ -1,0 +1,35 @@
+# Coditas Lab deployment (see docs/deployment.md). Change `name` before you deploy your own copy.
+# One Spring Boot process serves the API and the Angular dashboard, like deployment/Dockerfile.
+version: 1
+name: eo-sentinel
+runtime: java21                # Node 22 is in the same container, for the Angular build
+size: medium                   # Gradle, the Angular build and the JVM need more than 1 GB
+
+build:
+  install: (cd frontend && npm ci --no-audit --no-fund) && (cd backend && ./gradlew --no-daemon dependencies)
+  # The Angular output goes into the jar as static resources.
+  command: >-
+    (cd frontend && npx ng build --configuration production)
+    && mkdir -p backend/src/main/resources/static
+    && cp -r frontend/dist/sentinel-frontend/browser/. backend/src/main/resources/static/
+    && (cd backend && ./gradlew --no-daemon bootJar)
+
+# No release step: Liquibase migrates the database when the backend starts.
+
+services:
+  web:
+    start: bash deployment/lab-start.sh   # turns DATABASE_URL into the DB_* values the app reads
+    port: 8080
+    healthcheck: /actuator/health
+
+database:
+  postgres: 16
+
+env:
+  PUBLIC_URL: ${LAB_URL}       # password reset links start with it
+  NG_CLI_ANALYTICS: "false"
+
+secrets:
+  - JWT_SECRET                 # signs dashboard sessions; 32 or more random characters
+  - BOOTSTRAP_ADMIN_EMAIL      # first administrator, created only while there are no users
+  - BOOTSTRAP_ADMIN_PASSWORD   # 12 or more characters; must be changed at first sign-in

@@ -31,12 +31,12 @@ and is retried after `analysis-retry-minutes` (30), up to `analysis-max-attempts
 Retries are tracked in memory, so an idle daemon still makes no database calls. Set `auto-analyse: false`
 in `config/runner.yml` to collect only and run `analyze` yourself.
 
-**Daily investigation at 10:00.** The hosted service sleeps when idle, so the schedule lives on this laptop.
+**Daily investigation at 10:00.** The logs are often reachable only from this machine, so the schedule lives here.
 `scripts\register-daily-task.ps1` registers the Windows scheduled task "EO Sentinel daily investigation",
 which runs `scripts\daily.cmd` (that is, `java -jar build\libs\eo-runner.jar daily`) every day at 10:00, as
 you, while you are logged on. A run the laptop missed (off or asleep) starts as soon as it is back. Each
-attempt first wakes the backend: the free hosting tier sleeps when idle and takes a minute or more to start,
-so `daily` polls `/actuator/health` for up to 5 minutes ("Waking the backend...") before its first call.
+attempt first checks that the backend is up, in case it is asleep or restarting after a deploy: `daily` polls
+`/actuator/health` for up to 5 minutes ("Waking the backend...") before its first call.
 Retries live in the run itself, because Task Scheduler does not restart a task that exits non-zero: an
 attempt that cannot reach the backend or Grafana (VPN not connected), or leaves today's job unfinished, is
 tried again an hour later, up to 4 attempts in all (`runner.daily` in `application.yml`; a rejected runner
@@ -61,7 +61,7 @@ uses the new jar.
    ```yaml
    runner:
      backend:
-       base-url: http://localhost:8080          # or https://<your-service>.onrender.com
+       base-url: http://localhost:8080          # or https://<your-backend>
      grafana:
        base-url: http://localhost:3000          # Grafana that proxies your Loki data source
        datasource-uid: loki

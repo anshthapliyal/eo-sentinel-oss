@@ -57,7 +57,7 @@ The **runner** runs close to your logs (for example on a laptop on the VPN) and 
 | [`deployment/`](deployment) | Dockerfile for the combined backend + dashboard image |
 | [`samples/`](samples) | Synthetic demo data: a fake Loki server, a dashboard seeder, example API payloads |
 | [`docs/`](docs) | Architecture, setup guides, configuration, API, database |
-| `render.yaml` | Optional Render Blueprint for hosting |
+| [`lab.yml`](lab.yml) | How Coditas Lab builds and runs the backend + dashboard |
 
 ## Quick start (local, about 10 minutes)
 
@@ -99,7 +99,7 @@ Open http://localhost:4200, sign in with the bootstrap admin and choose a new pa
 | [Configuration](docs/configuration.md) | Every environment variable and runner property |
 | [API](docs/api.md) | Endpoints, authentication, sample requests and responses, errors |
 | [Database](docs/database.md) | Local databases, schema, migrations, demo data |
-| [Deployment on Render](docs/deployment-render.md) | Hosting the backend + dashboard with Neon Postgres |
+| [Deployment](docs/deployment.md) | Hosting the backend + dashboard: Docker or Coditas Lab |
 | [Architecture](docs/architecture.md) | Components, flows, job states, fingerprints, security model |
 
 ## Contributing

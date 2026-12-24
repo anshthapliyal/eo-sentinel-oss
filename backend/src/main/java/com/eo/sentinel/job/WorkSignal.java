@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 /**
  * In-memory counters so an idle runner poll (and the periodic lease sweep) can be answered without a
  * database query. That is what lets Neon scale to zero while the runner is polling.
- * Safe because Render runs a single instance. Counts are loaded at startup and corrected after sweeps.
+ * Safe because the app runs as a single instance. Counts are loaded at startup and corrected after sweeps.
  */
 @Component
 public class WorkSignal {

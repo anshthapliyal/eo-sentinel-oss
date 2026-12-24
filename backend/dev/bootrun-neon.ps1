@@ -1,7 +1,7 @@
 # Local dev helper: run the backend against the Neon branch described in ../.env.local
 # (written by `neon deploy` / `neon env pull`). Secrets are never printed.
 # Uses the direct (unpooled) endpoint: the app has its own small Hikari pool and Liquibase
-# migrations are safest on a direct connection. Render will use the same three variables.
+# migrations are safest on a direct connection.
 $envFile = Join-Path $PSScriptRoot '..\..\.env.local'
 $line = Get-Content $envFile | Where-Object { $_ -like 'DATABASE_URL_UNPOOLED=*' } | Select-Object -First 1
 if (-not $line) { throw "DATABASE_URL_UNPOOLED not found in $envFile" }

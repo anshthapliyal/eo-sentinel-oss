@@ -47,7 +47,7 @@ that the daily task uses, rebuild with `bootJar`, or the task keeps running the 
 `scripts/register-daily-task.ps1` registers the Windows task "EO Sentinel daily investigation", which runs
 `scripts/daily.cmd` (`java -jar build\libs\eo-runner.jar daily`) at 10:00 with a 5 h limit. Retries happen
 inside the run (`runner.daily` in `application.yml`), because Task Scheduler does not retry a non-zero exit.
-The backend sleeps on Render's free plan, so `daily` wakes it first via `/actuator/health`. Output goes to
+`daily` first waits for the backend to answer `/actuator/health` (it may be asleep or restarting). Output goes to
 `logs/daily.log`. Ask the user before registering or changing the scheduled task.
 
 ## Rules

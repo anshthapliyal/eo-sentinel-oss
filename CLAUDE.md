@@ -2,7 +2,7 @@
 
 AI-assisted health monitoring and incident investigation for a Spring Boot application whose logs are in
 Grafana/Loki. This repo holds the hosted part (a Spring Boot backend and an Angular dashboard, shipped as one
-Docker image, for example on Render with a Neon Postgres database) and, in `runner/`, the runner that
+Docker image or deployed to Coditas Lab, with a Postgres database) and, in `runner/`, the runner that
 collects logs and runs Claude Code (it has its own `runner/CLAUDE.md`). Architecture: `docs/architecture.md`.
 
 ## Commands
@@ -28,9 +28,9 @@ npx ng build --configuration production
 
 ## Deploy
 
-Push to `main`. GitHub Actions runs the `backend`, `frontend`, `image` and `runner` workflows; Render deploys only
-after they pass (`autoDeployTrigger: checksPass` in `render.yaml`). The free plan sleeps when idle, so the
-first request can take a minute or two. Liquibase migrations run at start-up.
+Push to `main`. GitHub Actions runs the `backend`, `frontend`, `image` and `runner` workflows.
+Hosting is described in `docs/deployment.md`: the Docker image anywhere, or Coditas Lab through `lab.yml` (it
+deploys each push and does not wait for the workflows). Liquibase migrations run at start-up.
 
 ## Backend conventions
 

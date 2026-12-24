@@ -1,6 +1,6 @@
 # Database
 
-PostgreSQL 17 or newer. The schema is created and upgraded by **Liquibase** when the backend starts; there is no
+PostgreSQL 16 or newer. The schema is created and upgraded by **Liquibase** when the backend starts; there is no
 separate migration step.
 
 ## Local databases

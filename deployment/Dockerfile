@@ -27,5 +27,5 @@ COPY --from=backend /app/app.jar app.jar
 USER sentinel
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8080
-# Render injects PORT; application.yml reads it.
+# Set PORT to change the port (default 8080); application.yml reads it.
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

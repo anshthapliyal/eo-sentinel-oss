@@ -1,7 +1,7 @@
 name: image
 
-# Validates that the combined Angular + Spring Boot image builds. Render builds and deploys
-# from main on its own; this workflow only guards pull requests and main.
+# Validates that the combined Angular + Spring Boot image builds. It does not
+# publish or deploy anything; it only guards pull requests and main.
 on:
   push:
     branches: [main]

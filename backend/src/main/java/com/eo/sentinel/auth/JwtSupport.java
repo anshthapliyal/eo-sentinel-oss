@@ -24,7 +24,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 /**
  * HS256 JWTs for dashboard users. JWT_SECRET must be at least 32 characters. When it is absent a random
  * key is generated for this process (fine for local work and for a single instance, but sessions end on
- * every restart, so set JWT_SECRET in Render).
+ * every restart, so set JWT_SECRET wherever it is hosted).
  */
 @Configuration
 public class JwtSupport {
