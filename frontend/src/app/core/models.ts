@@ -15,6 +15,11 @@ export interface LoginResponse {
   user: UserView;
 }
 
+/** How people sign in: the single sign-on provider's name, or null when passwords are used. */
+export interface SignInOptions {
+  ssoName: string | null;
+}
+
 export interface EnvironmentView {
   code: string;
   displayName: string;

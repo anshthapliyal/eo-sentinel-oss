@@ -8,6 +8,10 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/login').then((m) => m.Login),
   },
   {
+    path: 'auth/callback',
+    loadComponent: () => import('./auth/sso-callback').then((m) => m.SsoCallback),
+  },
+  {
     path: 'forgot-password',
     loadComponent: () => import('./auth/forgot-password').then((m) => m.ForgotPassword),
   },

@@ -26,15 +26,18 @@ public class PasswordResetController {
     }
 
     private final PasswordResetService service;
+    private final OidcSignIn oidc;
 
-    public PasswordResetController(PasswordResetService service) {
+    public PasswordResetController(PasswordResetService service, OidcSignIn oidc) {
         this.service = service;
+        this.oidc = oidc;
     }
 
     /** Always 202 with the same text, so this cannot be used to find out who has an account. */
     @PostMapping("/forgot-password")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public Map<String, String> forgot(@Valid @RequestBody ForgotRequest req, HttpServletRequest http) {
+        oidc.requirePasswordSignIn();
         service.requestReset(req.email(), http.getRemoteAddr());
         return Map.of("message", "If an account exists for that email, a reset link has been sent.");
     }
@@ -42,6 +45,7 @@ public class PasswordResetController {
     @PostMapping("/reset-password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void reset(@Valid @RequestBody ResetRequest req) {
+        oidc.requirePasswordSignIn();
         service.reset(req.token(), req.newPassword());
     }
 }

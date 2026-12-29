@@ -4,12 +4,15 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
 
+/** Sign-in calls carry no token, and a refusal from them is not an expired session. */
+const SIGN_IN_URLS = ['/api/auth/login', '/api/auth/options', '/api/auth/sso/callback'];
+
 /** Adds the bearer token to API calls and returns to the login page when the server says the session ended. */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
   const isApi = req.url.startsWith('/api/');
-  const isLogin = req.url === '/api/auth/login';
+  const isLogin = SIGN_IN_URLS.includes(req.url);
   const token = auth.token();
 
   const outgoing =

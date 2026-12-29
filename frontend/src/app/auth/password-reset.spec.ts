@@ -33,8 +33,10 @@ type Cmp = { form: { setValue(v: object): void }; submit(): void };
 
 describe('Login', () => {
   it('links to the forgot-password page', () => {
-    setup();
-    const { el } = render(Login);
+    const ctl = setup();
+    const { fixture, el } = render(Login);
+    ctl.expectOne('/api/auth/options').flush({ ssoName: null });
+    fixture.detectChanges();
 
     const link = el().querySelector('a[href="/forgot-password"]');
     expect(link?.textContent).toContain('Forgot your password?');

@@ -39,6 +39,20 @@ Every push to the app's branch deploys automatically.
 `lab-start.sh` also works on other hosts that provide a `DATABASE_URL` in the form `postgres://user:password@host:port/db`,
 once the jar is built.
 
+## Single sign-on (optional)
+
+By default people sign in with an email and a password. To use your organisation's login instead (Google Workspace,
+Keycloak, Microsoft Entra ID, Okta or any other OpenID Connect provider):
+
+1. Register a client with the provider, with the callback `PUBLIC_URL` + `/auth/callback`.
+2. Set `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and `OIDC_EMAIL_DOMAIN` (for example `example.com`), and
+   optionally `OIDC_PROVIDER_NAME` for the button, then restart.
+
+Everyone with an address in that domain can then sign in and starts as a read-only viewer; existing accounts keep
+their role, so set `BOOTSTRAP_ADMIN_EMAIL` to an address from the domain. Password sign-in is off while single
+sign-on is on. Use a provider that only issues verified email addresses. Remove any of the first three values to go
+back to passwords.
+
 ## After the first deploy
 
 1. Open `/actuator/health`: it should return `"status":"UP"`.

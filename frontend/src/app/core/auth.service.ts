@@ -1,10 +1,16 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
-import { LoginResponse, UserView } from './models';
+import { Observable, map, tap } from 'rxjs';
+import { LoginResponse, SignInOptions, UserView } from './models';
 
 const STORAGE_KEY = 'eo-sentinel.session';
+const RETURN_KEY = 'eo-sentinel.return-url';
+
+/** Only same-site paths are followed, so a crafted link cannot redirect elsewhere. */
+export function safeReturnUrl(url: string | null): string {
+  return url && url.startsWith('/') && !url.startsWith('//') ? url : '/dashboard';
+}
 
 interface Session {
   token: string;
@@ -36,6 +42,37 @@ export class AuthService {
     return this.http
       .post<LoginResponse>('/api/auth/login', { email, password })
       .pipe(tap((r) => this.store(r)));
+  }
+
+  signInOptions(): Observable<SignInOptions> {
+    return this.http.get<SignInOptions>('/api/auth/options');
+  }
+
+  /** Keeps the page someone asked for while the browser is away at the single sign-on provider. */
+  rememberReturnUrl(url: string | null): void {
+    try {
+      sessionStorage.setItem(RETURN_KEY, safeReturnUrl(url));
+    } catch {
+      // storage unavailable: they land on the dashboard
+    }
+  }
+
+  /** Completes a single sign-on and emits the page to open next. */
+  finishSso(code: string, state: string): Observable<string> {
+    return this.http.post<LoginResponse>('/api/auth/sso/callback', { code, state }).pipe(
+      tap((r) => this.store(r)),
+      map(() => this.takeReturnUrl()),
+    );
+  }
+
+  private takeReturnUrl(): string {
+    try {
+      const url = sessionStorage.getItem(RETURN_KEY);
+      sessionStorage.removeItem(RETURN_KEY);
+      return safeReturnUrl(url);
+    } catch {
+      return safeReturnUrl(null);
+    }
   }
 
   changePassword(currentPassword: string, newPassword: string): Observable<LoginResponse> {

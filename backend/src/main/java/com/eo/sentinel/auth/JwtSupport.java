@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Map;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.slf4j.Logger;
@@ -59,16 +60,26 @@ public class JwtSupport {
     public record IssuedToken(String token, Instant expiresAt) {
     }
 
-    public IssuedToken issue(UserAccount user) {
+    /** @param sso how the person signed in; sessions of one kind end when the site switches to the other */
+    public IssuedToken issue(UserAccount user, boolean sso) {
         Instant now = Instant.now();
         Instant exp = now.plus(TOKEN_LIFETIME);
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("eo-sentinel").subject(user.id().toString())
                 .issuedAt(now).expiresAt(exp)
-                .claim("role", user.role()).claim("tv", user.tokenVersion())
+                .claim("role", user.role()).claim("tv", user.tokenVersion()).claim("sso", sso)
                 .build();
         String token = encoder.encode(JwtEncoderParameters.from(
                 JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
         return new IssuedToken(token, exp);
+    }
+
+    /** Signs short-lived values that are not a session: there is no subject, so it never works as a login token. */
+    String sign(Map<String, String> values, Duration lifetime) {
+        Instant now = Instant.now();
+        JwtClaimsSet claims = JwtClaimsSet.builder().issuer("eo-sentinel").issuedAt(now).expiresAt(now.plus(lifetime))
+                .claims(c -> c.putAll(values)).build();
+        return encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
+                .getTokenValue();
     }
 }

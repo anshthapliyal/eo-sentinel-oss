@@ -433,6 +433,21 @@ describe('Users', () => {
     expect(el().textContent).toContain('Disable');
   });
 
+  it('hides everything about passwords when people use single sign-on', async () => {
+    configure();
+    await signIn();
+    const ctl = TestBed.inject(HttpTestingController);
+    const { fixture, el } = render(Users);
+    ctl.expectOne('/api/users').flush([guest]);
+    ctl.expectOne('/api/auth/options').flush({ ssoName: 'Keycloak' });
+    fixture.detectChanges();
+
+    expect(el().textContent).toContain('People sign in with Keycloak');
+    expect(el().textContent).not.toContain('Reset password');
+    expect(el().querySelector('mat-checkbox')).toBeNull();
+    expect(el().textContent).toContain('Disable');
+  });
+
   it('rejects an invalid email before calling the server', async () => {
     configure();
     await signIn();

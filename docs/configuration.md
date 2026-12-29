@@ -16,6 +16,9 @@ files in `runner/config/`. Examples: [`.env.example`](../.env.example),
 | `BOOTSTRAP_ADMIN_EMAIL` | first start | empty | First administrator, created only while the `users` table is empty |
 | `BOOTSTRAP_ADMIN_PASSWORD` | first start | empty | Its temporary password, 12+ characters (**secret**); must be changed at first sign-in. Remove it afterwards. |
 | `PUBLIC_URL` | for e-mail | `http://localhost:8080` | Address people use to open the dashboard; password-reset links start with it |
+| `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | no | empty | Single sign-on; all three turn it on and password sign-in off (the last is a **secret**). See [deployment.md](deployment.md#single-sign-on-optional) |
+| `OIDC_EMAIL_DOMAIN` | with single sign-on | empty | Only verified addresses in this domain get in |
+| `OIDC_PROVIDER_NAME` | no | `single sign-on` | Name on the sign-in button |
 | `MAIL_FROM` | for e-mail | empty | Sender address for password-reset e-mails |
 | `SPRING_MAIL_HOST` | for e-mail | empty | SMTP host. Without it and `MAIL_FROM`, reset requests are accepted but nothing is sent. |
 | `SPRING_MAIL_PORT` | for e-mail | — | SMTP port (STARTTLS) |

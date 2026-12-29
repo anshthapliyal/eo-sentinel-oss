@@ -1,5 +1,6 @@
 package com.eo.sentinel.config;
 
+import com.eo.sentinel.auth.OidcSignIn;
 import com.eo.sentinel.auth.UserJwtConverter;
 import com.eo.sentinel.auth.UserStore;
 import com.eo.sentinel.runner.RunnerKeyAuthFilter;
@@ -50,7 +51,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    SecurityFilterChain dashboardChain(HttpSecurity http, UserStore users) throws Exception {
+    SecurityFilterChain dashboardChain(HttpSecurity http, UserStore users, OidcSignIn oidc) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -63,11 +64,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/forgot-password",
-                                "/api/auth/reset-password").permitAll()
+                                "/api/auth/reset-password", "/api/auth/sso/callback").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/options", "/api/auth/sso/start").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/**").permitAll()
                         .anyRequest().denyAll())
-                .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(new UserJwtConverter(users))))
+                .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(
+                        new UserJwtConverter(users, !oidc.enabled()))))
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
         return http.build();
     }

@@ -47,6 +47,8 @@ deploys each push and does not wait for the workflows). Liquibase migrations run
   - `/api/runner/**` takes only `Authorization: Runner <key>` (runner API keys; only a hash is stored).
   - Everything else under `/api/**` takes a dashboard JWT. Roles are `ADMIN` and `VIEWER`. VIEWER is
     read-only: guard every write with `@PreAuthorize("hasRole('ADMIN')")`.
+- Sign-in is by password, or through an OpenID Connect provider (`auth/OidcSignIn`) when the
+  `OIDC_*` variables are set; then every password endpoint is off and new people become VIEWERs.
 - JWTs carry a token version; bumping `users.token_version` (password change, reset, disable) signs the
   user out. `UserStore` caches users for 60 s.
 - Secrets and passwords that the server generates (runner keys, user passwords) are returned once and

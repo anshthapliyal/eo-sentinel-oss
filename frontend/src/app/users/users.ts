@@ -28,6 +28,13 @@ import { problemMessage } from '../core/problem';
       guest. Administrators can also start investigations, change incident status and manage runners and users.
     </p>
 
+    @if (ssoName(); as sso) {
+      <p class="muted mb-4">
+        People sign in with {{ sso }} and become viewers the first time, so add someone here only to make them an
+        administrator before they first sign in. Disable an account to keep that person out.
+      </p>
+    }
+
     @if (issued(); as c) {
       <section class="panel panel-accent p-4 mb-4" role="status">
         <p class="font-semibold mt-0">
@@ -69,13 +76,15 @@ import { problemMessage } from '../core/problem';
         </mat-form-field>
         <button mat-flat-button type="submit" class="mt-2" [disabled]="busy()">Add user</button>
       </div>
-      <mat-checkbox formControlName="mustChangePassword">
-        Ask them to choose their own password at first sign-in
-      </mat-checkbox>
-      <p class="muted text-sm mt-1 mb-0">
-        For a guest login that several people share, untick this, or the first person to sign in would replace
-        the password for everyone.
-      </p>
+      @if (!ssoName()) {
+        <mat-checkbox formControlName="mustChangePassword">
+          Ask them to choose their own password at first sign-in
+        </mat-checkbox>
+        <p class="muted text-sm mt-1 mb-0">
+          For a guest login that several people share, untick this, or the first person to sign in would replace
+          the password for everyone.
+        </p>
+      }
     </form>
     @if (error()) {
       <p role="alert" style="color: var(--mat-sys-error)">{{ error() }}</p>
@@ -102,13 +111,15 @@ import { problemMessage } from '../core/problem';
               </td>
               <td>
                 @if (!u.enabled) { <span class="chip chip-bad">disabled</span> }
-                @else if (u.mustChangePassword) { <span class="chip chip-warn">password not set yet</span> }
+                @else if (u.mustChangePassword && !ssoName()) { <span class="chip chip-warn">password not set yet</span> }
                 @else { <span class="chip chip-good">active</span> }
               </td>
               <td>{{ u.lastLoginAt ? (u.lastLoginAt | date: 'short') : 'never' }}</td>
               <td class="whitespace-nowrap">
                 @if (u.id !== auth.user()?.id) {
-                  <button mat-button type="button" (click)="resetPassword(u)">Reset password</button>
+                  @if (!ssoName()) {
+                    <button mat-button type="button" (click)="resetPassword(u)">Reset password</button>
+                  }
                   <button mat-button type="button" (click)="toggle(u)">{{ u.enabled ? 'Disable' : 'Enable' }}</button>
                 }
               </td>
@@ -125,6 +136,8 @@ export class Users {
   private readonly fb = inject(FormBuilder);
 
   protected readonly users = signal<UserSummary[]>([]);
+  /** The single sign-on provider, or null when people sign in with a password. */
+  protected readonly ssoName = signal<string | null>(null);
   protected readonly issued = signal<{ kind: 'created' | 'reset'; result: UserWithPassword } | null>(null);
   protected readonly copied = signal(false);
   protected readonly loading = signal(true);
@@ -138,6 +151,7 @@ export class Users {
 
   constructor() {
     this.load();
+    this.auth.signInOptions().subscribe({ next: (o) => this.ssoName.set(o.ssoName), error: () => undefined });
   }
 
   protected create(): void {
@@ -150,7 +164,9 @@ export class Users {
     this.error.set(null);
     this.api.createUser(email.trim(), role, mustChangePassword).subscribe({
       next: (result) => {
-        this.show('created', result);
+        if (!this.ssoName()) {
+          this.show('created', result);
+        }
         this.form.reset({ email: '', role: 'VIEWER', mustChangePassword: true });
         this.busy.set(false);
         this.load();

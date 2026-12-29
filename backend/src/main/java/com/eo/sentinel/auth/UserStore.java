@@ -69,6 +69,13 @@ public class UserStore {
         return findById(id).orElseThrow();
     }
 
+    /** Adds a viewer unless the address already has an account; two first sign-ins at once are harmless. */
+    public boolean createViewerIfAbsent(String email, String passwordHash) {
+        return jdbc.sql("""
+                insert into users (email, password_hash, role) values (?, ?, 'VIEWER') on conflict do nothing
+                """).params(email, passwordHash).update() > 0;
+    }
+
     public List<UserAccount> list() {
         return jdbc.sql("select " + COLUMNS + " from users order by email").query(UserStore::map).list();
     }

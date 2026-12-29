@@ -19,9 +19,12 @@ public class UserJwtConverter implements Converter<Jwt, AbstractAuthenticationTo
     public static final String PASSWORD_CHANGE_REQUIRED = "PASSWORD_CHANGE_REQUIRED";
 
     private final UserStore users;
+    private final boolean passwordSignIn;
 
-    public UserJwtConverter(UserStore users) {
+    /** @param passwordSignIn false with single sign-on, where there is no password to change */
+    public UserJwtConverter(UserStore users, boolean passwordSignIn) {
         this.users = users;
+        this.passwordSignIn = passwordSignIn;
     }
 
     @Override
@@ -32,12 +35,16 @@ public class UserJwtConverter implements Converter<Jwt, AbstractAuthenticationTo
         } catch (RuntimeException e) {
             throw new InvalidBearerTokenException("Invalid subject");
         }
+        // Otherwise a shared password session would outlive the switch to single sign-on.
+        if (Boolean.TRUE.equals(jwt.getClaim("sso")) == passwordSignIn) {
+            throw new InvalidBearerTokenException("Signed in another way");
+        }
         Number tv = jwt.getClaim("tv");
         UserAccount user = users.findByIdCached(id)
                 .filter(UserAccount::enabled)
                 .filter(u -> tv != null && u.tokenVersion() == tv.intValue())
                 .orElseThrow(() -> new InvalidBearerTokenException("Token revoked"));
-        var authority = user.mustChangePassword()
+        var authority = passwordSignIn && user.mustChangePassword()
                 ? new SimpleGrantedAuthority(PASSWORD_CHANGE_REQUIRED)
                 : new SimpleGrantedAuthority("ROLE_" + user.role());
         return new JwtAuthenticationToken(jwt, List.of(authority), user.email());

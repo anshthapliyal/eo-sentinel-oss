@@ -34,6 +34,15 @@ eo:
   jwt:
     # At least 32 characters. Unset = random per process (sessions end on restart).
     secret: ${JWT_SECRET:}
+  # Single sign-on through any OpenID Connect provider. On when the issuer, client id and client secret are all
+  # set; it then replaces password sign-in. Register PUBLIC_URL + /auth/callback with the provider.
+  oidc:
+    issuer: ${OIDC_ISSUER:}
+    client-id: ${OIDC_CLIENT_ID:}
+    client-secret: ${OIDC_CLIENT_SECRET:}
+    # Required with single sign-on: only this email domain gets in. New people get read-only access.
+    email-domain: ${OIDC_EMAIL_DOMAIN:}
+    provider-name: ${OIDC_PROVIDER_NAME:}
   bootstrap:
     # First administrator, created only when there are no users; must change the password at first login.
     admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
